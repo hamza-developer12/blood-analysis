@@ -4,6 +4,7 @@ import base64
 
 from dotenv import load_dotenv
 from langchain_groq import ChatGroq
+from langchain_openrouter import ChatOpenRouter
 from langchain_core.messages import HumanMessage
 from langchain_core.output_parsers import StrOutputParser
 
@@ -13,8 +14,7 @@ load_dotenv()
 # Initialize LLMs
 vision_llm = ChatGroq(
     model="qwen/qwen3.8-27b",
-    api_key=os.getenv("GROQ_API_KEY"),
-    reasoning_format="parsed"
+    api_key=os.getenv("GROQ_API_KEY")
 )
 
 diet_llm = ChatGroq(
@@ -40,6 +40,7 @@ For each test provide:
 Use only reference ranges printed in the report.
 Do not guess unreadable values.
 Keep output concise.
+If the image is unrelated just please upload right image
 """
 
     message = HumanMessage(
